@@ -29,4 +29,17 @@ app.post("/invoke", async (req, res) => {
   });
 });
 
+app.use(express.static("./public"))
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
+
+
+app.use("*name",(req,res)=>{
+  res.sendFile("index.html",{root:"public"})
+})
+
 export default app;
