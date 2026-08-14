@@ -31,7 +31,7 @@ export default function ChatInterface() {
     e.preventDefault();
     if (!inputValue.trim()) return;
 
-    const response = await axios.post("http://localhost:3000/invoke", {
+    const response = await axios.post("https://battelarena-1-0q5k.onrender.com/invoke", {
       input: inputValue
     })
 
