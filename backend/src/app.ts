@@ -12,33 +12,35 @@ app.use(
 );
 
 app.get("/a", async (req, res) => {
-  const result = await runGraph("Write an code for Factorial function in js");
-
-  res.json(result);
+  try {
+    const result = await runGraph("Write an code for Factorial function in js");
+    res.json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Something went wrong" });
+  }
 });
 
 app.post("/invoke", async (req, res) => {
-  const { input } = req.body;
-  const result = await runGraph(input);
+  try {
+    const { input } = req.body;
+    const result = await runGraph(input);
 
-  res.status(200).json({
-    message: "Graph executed successfully",
-    success: true,
-    result,
-  });
+    res.status(200).json({
+      message: "Graph executed successfully",
+      success: true,
+      result,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: "Something went wrong" });
+  }
 });
 
-app.use(express.static("./public"))
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-    credentials: true,
-  }),
-);
+app.use(express.static("./public"));
 
-
-app.use("*name",(req,res)=>{
-  res.sendFile("index.html",{root:"public"})
-})
+app.use("*name", (req, res) => {
+  res.sendFile("index.html", { root: "public" });
+});
 
 export default app;
